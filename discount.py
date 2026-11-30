@@ -33,4 +33,6 @@ elif order_sum >= SMALL_ORDER_SUM:
 else:
     discount_percent = NO_DISCOUNT
 final_sum = order_sum - order_sum * discount_percent / PERCENT
-print("Сумма со скидкой:", final_sum)
+print(f"Сумма заказа: {order_sum:.2f}")
+print(f"Скидка: {discount_percent}%")
+print(f"Сумма со скидкой: {final_sum:.2f}")
