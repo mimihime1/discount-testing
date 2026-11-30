@@ -1,4 +1,17 @@
 import sys
+
+# Пороги суммы заказа, руб.
+SMALL_ORDER_SUM = 100
+MEDIUM_ORDER_SUM = 500
+LARGE_ORDER_SUM = 1000
+
+# Размер скидки, %
+NO_DISCOUNT = 0
+SMALL_DISCOUNT = 5
+MEDIUM_DISCOUNT = 10
+LARGE_DISCOUNT = 15
+PERCENT = 100
+
 price_text = input("Введите цену: ")
 count_text = input("Введите количество: ")
 try:
@@ -11,13 +24,13 @@ if price <= 0 or count <= 0:
     print("Ошибка: цена и количество должны быть положительными числами.")
     sys.exit(1)
 total = price * count
-if total >= 1000:
-    disc = 15
-elif total >= 500:
-    disc = 10
-elif total >= 100:
-    disc = 5
+if total >= LARGE_ORDER_SUM:
+    disc = LARGE_DISCOUNT
+elif total >= MEDIUM_ORDER_SUM:
+    disc = MEDIUM_DISCOUNT
+elif total >= SMALL_ORDER_SUM:
+    disc = SMALL_DISCOUNT
 else:
-    disc = 0
-total2 = total - total * disc / 100
+    disc = NO_DISCOUNT
+total2 = total - total * disc / PERCENT
 print("Сумма со скидкой:", total2)
