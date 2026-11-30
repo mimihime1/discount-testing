@@ -13,24 +13,24 @@ LARGE_DISCOUNT = 15
 PERCENT = 100
 
 price_text = input("Введите цену: ")
-count_text = input("Введите количество: ")
+quantity_text = input("Введите количество: ")
 try:
     price = float(price_text.replace(",", "."))
-    count = int(count_text)
+    quantity = int(quantity_text)
 except ValueError:
     print("Ошибка: введите число.")
     sys.exit(1)
-if price <= 0 or count <= 0:
+if price <= 0 or quantity <= 0:
     print("Ошибка: цена и количество должны быть положительными числами.")
     sys.exit(1)
-total = price * count
-if total >= LARGE_ORDER_SUM:
-    disc = LARGE_DISCOUNT
-elif total >= MEDIUM_ORDER_SUM:
-    disc = MEDIUM_DISCOUNT
-elif total >= SMALL_ORDER_SUM:
-    disc = SMALL_DISCOUNT
+order_sum = price * quantity
+if order_sum >= LARGE_ORDER_SUM:
+    discount_percent = LARGE_DISCOUNT
+elif order_sum >= MEDIUM_ORDER_SUM:
+    discount_percent = MEDIUM_DISCOUNT
+elif order_sum >= SMALL_ORDER_SUM:
+    discount_percent = SMALL_DISCOUNT
 else:
-    disc = NO_DISCOUNT
-total2 = total - total * disc / PERCENT
-print("Сумма со скидкой:", total2)
+    discount_percent = NO_DISCOUNT
+final_sum = order_sum - order_sum * discount_percent / PERCENT
+print("Сумма со скидкой:", final_sum)
